@@ -1,0 +1,27 @@
+<Container version="2">
+  <Name>Gnolnos Portfolio</Name>
+  <Repository>gnolnos/my-portfolio:latest</Repository>
+  <Registry>https://hub.docker.com/r/gnolnos/my-portfolio</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://forums.unraid.net/topic/gnolnos-portfolio</Support>
+  <Project>https://github.com/gnolnos/gnolnos-Portfolio</Project>
+  <Overview>Static React + Vite + Tailwind portfolio served by Nginx.</Overview>
+  <Description>Gnolnos personal portfolio - a static single-page site built with React, Vite, TailwindCSS and Lucide, served by an Nginx container. Deploy a ready-to-run copy of gnolnos' portfolio on your own Unraid server.<br/><br/>Edit the published content (Formspree ID, Jellyfin API key, social links) before building by editing <code>data/config.json</code> in the source repo, then rebuild the image.</Description>
+  <Category>Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:80]</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/gnolnos/unraid-templates/main/templates/gnolnos-portfolio.xml</TemplateURL>
+  <DonateText>Buy me a coffee</DonateText>
+  <DonateLink>https://github.com/sponsors/gnolnos</DonateLink>
+  <Icon>https://raw.githubusercontent.com/gnolnos/unraid-templates/main/docs/icon-portfolio.svg</Icon>
+  <Date>2026-11-26</Date>
+  <PortMap>
+    <Port>
+      <HostPort>80</HostPort>
+      <ContainerPort>80</ContainerPort>
+      <Protocol>tcp</Protocol>
+    </Port>
+  </PortMap>
+</Container>

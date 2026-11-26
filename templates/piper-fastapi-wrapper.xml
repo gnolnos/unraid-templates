@@ -1,0 +1,32 @@
+<Container version="2">
+  <Name>Piper FastAPI Wrapper (TTS Bridge)</Name>
+  <Repository>gnolnos/piper-fastapi-wrapper:latest</Repository>
+  <Registry>https://hub.docker.com/r/gnolnos/piper-fastapi-wrapper</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://forums.unraid.net/topic/piper-fastapi-wrapper</Support>
+  <Project>https://github.com/gnolnos/piper-fastapi-wrapper</Project>
+  <Overview>HTTP REST wrapper (FastAPI) exposing Piper TTS as a simple REST API for Home Assistant and scripts.</Overview>
+  <Description>Piper FastAPI Wrapper ("Miệng" / TTS bridge) exposes a Piper Wyoming TCP server as a simple HTTP REST API. Useful where a plain HTTP <code>/tts</code> endpoint is easier to consume than raw Wyoming (scripts, Home Assistant REST commands, HASS Add-on bridges).<br/><br/><b>Endpoints:</b><br/>GET <code>/health</code> - health check<br/>GET <code>/voices</code> - list installed voices (filtered by <code>VOICE_LANGUAGES</code>)<br/>POST <code>/tts</code> - synthesize <code>text</code> to <code>audio/wav</code> (streaming)<br/><br/><b>Setup:</b> point <code>PIPER_HOST</code>/<code>PIPER_PORT</code> at an existing Piper Wyoming server (e.g. a separate Piper container on port 10200). Set <code>VOICE</code> to the default voice and optionally <code>VOICE_LANGUAGES</code> (e.g. <code>vi,vi_VN</code>) to filter the <code>/voices</code> list.</Description>
+  <Category>Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:5002]/docs</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/gnolnos/unraid-templates/main/templates/piper-fastapi-wrapper.xml</TemplateURL>
+  <DonateText>Buy me a coffee</DonateText>
+  <DonateLink>https://github.com/sponsors/gnolnos</DonateLink>
+  <Icon>https://raw.githubusercontent.com/gnolnos/unraid-templates/main/docs/icon-piper.svg</Icon>
+  <Date>2026-11-26</Date>
+  <PortMap>
+    <Port>
+      <HostPort>5002</HostPort>
+      <ContainerPort>5002</ContainerPort>
+      <Protocol>tcp</Protocol>
+    </Port>
+  </PortMap>
+  <Config Name="PIPER_HOST" Target="PIPER_HOST" Default="192.168.100.112" Mode="" Description="Hostname/IP of the Piper Wyoming server." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="PIPER_PORT" Target="PIPER_PORT" Default="10200" Mode="" Description="Port of the Piper Wyoming server (default 10200)." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="VOICE" Target="VOICE" Default="" Mode="" Description="Default voice name for /tts when none specified." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="VOICE_LANGUAGES" Target="VOICE_LANGUAGES" Default="" Mode="" Description="Comma-separated language filter for /voices (e.g. vi,vi_VN). Empty = list all." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="API_PORT" Target="API_PORT" Default="5002" Mode="" Description="HTTP port this bridge listens on." Type="Variable" Display="always" Required="true" Mask="false"/>
+</Container>
