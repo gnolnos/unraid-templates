@@ -12,7 +12,7 @@ In the Unraid **Apps** tab, find the app by name, or add this repo URL in **Sett
 |-----|---------|-------|-------|
 | [Gnolnos Portfolio](https://github.com/gnolnos/gnolnos-Portfolio) | 80 | `gnolnos/my-portfolio:latest` | Static React portfolio, Nginx |
 | [Piper FastAPI Wrapper](https://github.com/gnolnos/piper-fastapi-wrapper) | 5002 | `gnolnos/piper-fastapi-wrapper:latest` | REST TTS bridge → Piper Wyoming |
-| [Wyoming Vietnamese ASR](https://github.com/gnolnos/Wyoming-Vietnamese-ASR) | 10400 / 8090 | `gnolnos/wyoming-vietnamese-asr:latest` | Vietnamese STT; `MODE=wyoming` or `MODE=fastapi` |
+| [Wyoming Vietnamese ASR](https://github.com/gnolnos/Wyoming-Vietnamese-ASR) | 10301 / 8090 | `gnolnos/wyoming-vietnamese-asr:latest` | Vietnamese STT; `MODE=wyoming` or `MODE=fastapi` |
 
 ## Repository layout
 

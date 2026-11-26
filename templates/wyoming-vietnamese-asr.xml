@@ -8,8 +8,8 @@
   <Privileged>false</Privileged>
   <Support>https://forums.unraid.net/topic/wyoming-vietnamese-asr</Support>
   <Project>https://github.com/gnolnos/Wyoming-Vietnamese-ASR</Project>
-  <Overview>Vietnamese speech-to-text server for Home Assistant. Runs a Wyoming (10400) or FastAPI (8090) server, auto-downloads the model from HuggingFace.</Overview>
-  <Description>Wyoming Vietnamese ASR - a local Vietnamese speech-to-text (RNNT Zipformer) server. Works two ways via <code>MODE</code>:<br/><br/><b>MODE=wyoming</b> (default) - Wyoming protocol on port 10400, integrate directly in Home Assistant through the <i>Assistant: Speech-to-Text</i> integration (Wyoming).<br/><b>MODE=fastapi</b> - REST API on port 8090, call <code>POST /transcribe</code> from scripts or Xiaozhi. Health check at <code>GET /health</code>.<br/><br/><b>Model:</b> auto-downloaded on first start if <code>/config/model</code> is empty (default <code>hynt/Zipformer-30M-RNNT-6000h</code>). Set a private/other model via <code>HF_MODEL_ID</code>. For gated/private models set <code>HF_TOKEN</code>.<br/><br/><b>Note:</b> choose ONE mode. Setting <code>MODE=fastapi</code> exposes port 8090 instead of 10400.<br/><br/>GPU: set <code>PROVIDER=cuda</code> + <code>USE_INT8=false</code> on an NVIDIA box; CPU default uses <code>USE_INT8=true</code>.</Description>
+  <Overview>Vietnamese speech-to-text server for Home Assistant. Runs a Wyoming (10301) or FastAPI (8090) server, auto-downloads the model from HuggingFace.</Overview>
+  <Description>Wyoming Vietnamese ASR - a local Vietnamese speech-to-text (RNNT Zipformer) server. Works two ways via <code>MODE</code>:<br/><br/><b>MODE=wyoming</b> (default) - Wyoming protocol on port 10301, integrate directly in Home Assistant through the <i>Assistant: Speech-to-Text</i> integration (Wyoming).<br/><b>MODE=fastapi</b> - REST API on port 8090, call <code>POST /transcribe</code> from scripts or Xiaozhi. Health check at <code>GET /health</code>.<br/><br/><b>Model:</b> auto-downloaded on first start if <code>/config/model</code> is empty (default <code>hynt/Zipformer-30M-RNNT-6000h</code>). Set a private/other model via <code>HF_MODEL_ID</code>. For gated/private models set <code>HF_TOKEN</code>.<br/><br/><b>Note:</b> choose ONE mode. Setting <code>MODE=fastapi</code> exposes port 8090 instead of 10301.<br/><br/>GPU: set <code>PROVIDER=cuda</code> + <code>USE_INT8=false</code> on an NVIDIA box; CPU default uses <code>USE_INT8=true</code>.</Description>
   <Category>Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:8090]/health</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/gnolnos/unraid-templates/main/templates/wyoming-vietnamese-asr.xml</TemplateURL>
@@ -19,8 +19,8 @@
   <Date>2026-11-26</Date>
   <PortMap>
     <Port>
-      <HostPort>10400</HostPort>
-      <ContainerPort>10400</ContainerPort>
+      <HostPort>10301</HostPort>
+      <ContainerPort>10301</ContainerPort>
       <Protocol>tcp</Protocol>
     </Port>
     <Port>
@@ -29,7 +29,7 @@
       <Protocol>tcp</Protocol>
     </Port>
   </PortMap>
-  <Config Name="MODE" Target="MODE" Default="wyoming" Mode="" Description="Server mode: wyoming (port 10400) or fastapi (port 8090)." Type="Variable" Display="always" Required="true" Mask="false">
+  <Config Name="MODE" Target="MODE" Default="wyoming" Mode="" Description="Server mode: wyoming (port 10301) or fastapi (port 8090)." Type="Variable" Display="always" Required="true" Mask="false">
     <Select>wyoming</Select>
     <Select>fastapi</Select>
   </Config>
@@ -41,7 +41,7 @@
   </Config>
   <Config Name="USE_INT8" Target="USE_INT8" Default="true" Mode="" Description="Enable INT8 quantization. Set false with PROVIDER=cuda." Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="NUM_THREADS" Target="NUM_THREADS" Default="4" Mode="" Description="CPU threads for inference." Type="Variable" Display="always" Required="false" Mask="false"/>
-  <Config Name="SERVER_PORT" Target="SERVER_PORT" Default="10400" Mode="" Description="Wyoming server port (MODE=wyoming)." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="SERVER_PORT" Target="SERVER_PORT" Default="10301" Mode="" Description="Wyoming server port (MODE=wyoming)." Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="API_PORT" Target="API_PORT" Default="8090" Mode="" Description="FastAPI server port (MODE=fastapi)." Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="CHECK_UPDATE" Target="CHECK_UPDATE" Default="true" Mode="" Description="Check for model revision updates on start." Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="data" Target="/config/model" Default="/mnt/user/appdata/wyoming-vietnamese-asr/model" Mode="rw" Description="Persistent model storage (auto-downloaded on first start)." Type="Path" Display="always" Required="true" Mask="false"/>
